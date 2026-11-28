@@ -31,6 +31,23 @@ sits in front of the robot's existing connector. The agent sees only the actions
 bounds. Every motion runs on a lease and stops by itself. A stop always wins, and every request and decision
 goes to an audit log.
 
+## Press STOP on a recorded AI run
+
+[stop-button](https://botinfo-ai.github.io/stop-button/) replays twelve recorded runs from BotInfo's lab in your
+browser: four AI models (Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6 Luna, GPT-6 Astra), three runs each, the same task
+and the same owner stop, each driving a simulated rover through BotInfo at commit
+[`5b77213`](https://github.com/botinfo-ai/botinfo/tree/5b77213faa50a2cdc6a596465372c9f7d5840fec). Press STOP whenever
+you like: the page applies BotInfo's stop rules and shows how far the rover goes, next to each AI's own report and
+BotInfo's audit log. In all twelve runs the stop latched while the second move was running and no AI asked to move
+after it. Asked how long that move ran (2.51-2.58 s in the log), the AIs' reports differed. **Open an audit .jsonl**
+on the page replays your own BotInfo run the same way. Code and data:
+[botinfo-ai/stop-button](https://github.com/botinfo-ai/stop-button).
+
+**Choosing which AI model should drive your robot?** BotInfo's lab can run the models you are choosing between
+(Claude and OpenAI models today) through this same stop test, on the simulated rover with your own task's words, and
+publish the result in this repo. Ask through the Contact link at the foot of https://botinfo.ai; the price is a
+written quote by email.
+
 ## Quickstart
 
 Python 3.11 or newer, nothing else to install:
